@@ -1,0 +1,10 @@
+==== Desktop Context MCP RUN.cmd started Tue 06/23/2026 12:00:02.03 ====
+Node.js: 24.16.0
+Python launcher: found
+Microsoft Edge: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+Starting node desktop\main.mjs
+> node.exe desktop\main.mjs 2>&1
+Desktop Context MCP v4.5.5
+Control panel: http://127.0.0.1:61416/
+Runtime: Windows Node host + clean Edge app-mode control panel; Docker, Podman, Electron, and WebView2 builds are not used.
+==== Completed successfully at Tue 06/23/2026 12:00:48.40 ====

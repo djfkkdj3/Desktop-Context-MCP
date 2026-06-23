@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xn2jsz-xn2nx9-szsn12-zn9",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CONFIG_STORE",
+        "class_name": "FollowUpConfigStore"
+      },
+      {
+        "name": "BROWSER_BRIDGE",
+        "class_name": "BrowserBridge"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "FollowUpConfigStore"
+      ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "BrowserBridge"
+      ]
+    }
+  ],
+  "vars": {
+    "ALLOWED_ADMIN_ORIGINS": "file://,app://,chrome-extension://,moz-extension://"
+  }
+}

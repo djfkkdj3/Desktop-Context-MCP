@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Desktop Context MCP</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="mark">DC</div><div><h1>Desktop Context MCP</h1><p id="subtitle">Windows-only silent model workspaces</p></div></div>
+      <div class="status-strip"><span id="active-task-count">0 active</span><span id="sandbox-count">0 sandboxes</span><span id="global-tool-count">0 tools</span></div>
+      <div class="connection-pill" id="connection-pill"><span></span><strong id="connection-label">Disconnected</strong></div>
+      <button id="settings-toggle" class="icon-button" title="Settings">⚙</button>
+    </header>
+
+    <div class="body-grid">
+      <aside class="nav-panel">
+        <nav>
+          <button class="nav-button active" data-panel="calls"><span>◫</span>Tool calls</button>
+          <button class="nav-button" data-panel="tools"><span>⌘</span>Created tools</button>
+          <button class="nav-button" data-panel="sandboxes"><span>▣</span>Sandboxes</button>
+          <button class="nav-button" data-panel="activity"><span>≋</span>Activity</button>
+          <button class="nav-button" data-panel="browser"><span>◎</span>Hidden browser</button>
+        </nav>
+
+        <section class="bridge-card">
+          <div class="section-heading"><h2>MCP bridge</h2><span id="tool-count">0</span></div>
+          <label>Worker URL<input id="worker-url" type="url" placeholder="https://your-worker.workers.dev" /></label>
+          <label>Access key<input id="access-key" type="password" autocomplete="off" placeholder="Access key" /></label>
+          <label>Desktop name<input id="desktop-name" type="text" /></label>
+          <label class="toggle-row"><input id="auto-connect" type="checkbox" checked /><span>Connect automatically</span></label>
+          <div class="button-row"><button id="connect-button" class="primary">Connect</button><button id="disconnect-button">Disconnect</button></div>
+          <div class="meta-list"><div><span>MCP URL</span><code id="mcp-url">Not configured</code></div><div><span>Last connected</span><span id="last-connected">Never</span></div></div>
+          <p class="error" id="connection-error"></p>
+        </section>
+      </aside>
+
+      <main class="content">
+        <section class="panel active" data-panel="calls">
+          <div class="panel-header">
+            <div><h2>Model tool calls</h2><p>Live and persistent history across models, MCP reconnects, and desktop restarts.</p></div>
+            <div class="header-actions"><button id="refresh-calls">Refresh</button><button id="clear-audit" class="danger">Clear history</button></div>
+          </div>
+          <div class="metric-grid">
+            <article><strong id="metric-total">0</strong><span>logged events</span></article>
+            <article><strong id="metric-running">0</strong><span>running now</span></article>
+            <article><strong id="metric-completed">0</strong><span>completed</span></article>
+            <article><strong id="metric-failed">0</strong><span>failed</span></article>
+          </div>
+          <div class="filters">
+            <input id="call-search" type="search" placeholder="Search tool, model, arguments, output…" />
+            <select id="call-status"><option value="">All states</option><option>queued</option><option>running</option><option>completed</option><option>failed</option><option>cancelled</option></select>
+            <input id="call-instance" placeholder="Instance ID" />
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Time</th><th>Model instance</th><th>Tool</th><th>State</th><th>Task</th><th></th></tr></thead><tbody id="task-table"></tbody></table></div>
+          <h3 class="subheading">Persistent audit trail</h3>
+          <div id="audit-list" class="audit-list"></div>
+        </section>
+
+        <section class="panel" data-panel="tools">
+          <div class="panel-header"><div><h2>Persistent created tools</h2><p>Global tools are shared across models; conversation tools remain scoped but persist on disk.</p></div><div class="header-actions"><button id="refresh-tools">Refresh</button></div></div>
+          <div class="filters"><input id="tool-search" type="search" placeholder="Search name, description, schema, or source…" /><select id="tool-scope"><option value="all">All scopes</option><option value="global">Global</option><option value="conversation">Conversation</option></select></div>
+          <div id="tool-grid" class="tool-grid"></div>
+        </section>
+
+        <section class="panel" data-panel="sandboxes">
+          <div class="panel-header"><div><h2>Isolated model sandboxes</h2><p>Each conversation and model instance receives a separate persistent Windows workspace, browser profile, process tree, and Python environment.</p></div><div class="header-actions"><button id="refresh-sandboxes">Refresh</button><button id="run-self-test" class="primary">Test isolated Python</button></div></div>
+          <div class="isolation-note"><strong>Silent background mode</strong><span>Tools run with hidden processes, per-instance workspaces, per-instance browser profiles, and a file-backed clipboard. No Docker, Podman, or Electron runtime is used.</span></div>
+          <pre id="self-test-output">Ready.</pre>
+          <div id="sandbox-grid" class="sandbox-grid"></div>
+        </section>
+
+        <section class="panel" data-panel="activity">
+          <div class="panel-header"><div><h2>Host activity</h2><p>Connection, catalog, sandbox, task, and runtime events.</p></div><div class="header-actions"><button id="clear-activity">Clear session activity</button></div></div>
+          <div id="activity-list" class="activity-list"></div>
+        </section>
+
+        <section class="panel browser-panel" data-panel="browser">
+          <div class="panel-header"><div><h2>Hidden browser automation</h2><p>The control panel opens in a clean temporary Microsoft Edge app profile every launch. Model browser tools run silently in hidden Edge/Chrome CDP profiles for each model instance.</p></div></div>
+          <div class="browser-toolbar"><button id="browser-back">←</button><button id="browser-forward">→</button><button id="browser-reload">↻</button><form id="address-form"><input id="address" value="https://www.google.com/" autocomplete="off" spellcheck="false" /></form><span id="browser-status">Hidden browser ready on demand</span></div>
+          <div id="browser-view" class="hidden-browser-placeholder"><strong>No visible embedded browser.</strong><p>Use the address bar above to send the control-panel hidden browser to a page, or let MCP model tools use their own per-instance hidden browser profile.</p></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="settings-dialog"><form method="dialog"><div class="dialog-heading"><h2>Desktop host settings</h2><button value="cancel">×</button></div>
+    <label>Control-panel browser start URL<input id="start-url" type="url" /></label>
+    <label>Default Python command for Windows workspaces<input id="python-path" type="text" placeholder="python" /></label>
+    <div class="settings-grid">
+      <label>Workspace runtime<input id="container-engine" type="text" value="windows-process" readonly /></label>
+      <label>Browser profile<input id="sandbox-image" type="text" value="hidden Edge/Chrome profile" readonly /></label>
+      <label>Hidden browser viewport<input id="sandbox-screen" type="text" /></label>
+      <label>Memory note<input id="sandbox-memory" type="text" placeholder="Windows manages process memory" /></label>
+      <label>CPU note<input id="sandbox-cpus" type="text" placeholder="Windows manages process CPU" /></label>
+      <label>Network<input id="sandbox-network" type="text" value="host" readonly /></label>
+    </div>
+    <label class="toggle-row"><input id="keep-sandboxes-running" type="checkbox" checked /><span>Keep hidden browser processes running when the app closes</span></label>
+    <div class="button-row"><button id="save-settings" value="default" class="primary">Save</button><button value="cancel">Cancel</button></div>
+  </form></dialog>
+
+  <dialog id="detail-dialog" class="detail-dialog"><form method="dialog"><div class="dialog-heading"><h2 id="detail-title">Details</h2><button value="cancel">×</button></div><pre id="detail-content"></pre><div class="button-row"><button id="copy-detail" type="button">Copy</button><button value="cancel" class="primary">Close</button></div></form></dialog>
+  <script src="./api-client.js"></script>
+  <script src="./renderer.js"></script>
+</body>
+</html>

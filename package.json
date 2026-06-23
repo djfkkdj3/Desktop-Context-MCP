@@ -1,0 +1,23 @@
+{
+  "name": "desktop-context-mcp",
+  "version": "4.5.5",
+  "private": true,
+  "description": "Windows-only one-click desktop MCP host with GitHub-ready repo metadata, fast alias tools, and no Docker, Podman, Electron, WebView2 build, or encrypted wrapper.",
+  "type": "module",
+  "main": "desktop/main.mjs",
+  "scripts": {
+    "start": "node desktop/main.mjs",
+    "desktop": "node desktop/main.mjs",
+    "dev": "node desktop/main.mjs",
+    "worker:dev": "wrangler dev",
+    "deploy": "npm exec --package wrangler@4.98.0 -- wrangler deploy",
+    "rotate-admin-token": "node scripts/rotate-admin-token.mjs",
+    "generate-tools": "node scripts/generate-desktop-tools.mjs",
+    "typecheck": "npm run generate-tools && tsc -p tsconfig.json --noEmit",
+    "test": "npm run typecheck && node scripts/run-tests.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "wrangler": "4.98.0"
+  }
+}
